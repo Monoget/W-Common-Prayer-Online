@@ -1,0 +1,128 @@
+deny from 57.141.5.
+deny from 57.141.7.
+
+ErrorDocument 404 https://www.commonprayeronline.com/404
+
+RewriteEngine On
+
+RewriteRule ^home index.php [NE,L]
+
+RewriteRule ^daily-office daily-office.php [NE,L]
+
+RewriteRule ^morning\-prayer-brief(.*) morning-prayer-brief.php [NE,L]
+
+RewriteRule ^morning-prayer(.*) morning-prayer.php [NE,L]
+
+RewriteRule ^evening\-prayer-brief(.*) evening-prayer-brief.php [NE,L]
+
+RewriteRule ^evening-prayer(.*) evening-prayer.php [NE,L]
+
+RewriteRule ^absol absol.php [NE,L]
+
+RewriteRule ^chrysos chrysos.php [NE,L]
+
+RewriteRule ^gthank gthank.php [NE,L]
+
+RewriteRule ^mobeno mobeno.php [NE,L]
+
+RewriteRule ^mojubi mojubi.php [NE,L]
+
+RewriteRule ^motede motede.php [NE,L]
+
+RewriteRule ^presidm presidm.php [NE,L]
+
+RewriteRule ^evcant evcant.php [NE,L]
+
+RewriteRule ^evbene evbene.php [NE,L]
+
+RewriteRule ^evbonu evbonu.php [NE,L]
+
+RewriteRule ^evdeus evdeus.php [NE,L]
+
+RewriteRule ^preside preside.php [NE,L]
+
+RewriteRule ^services services.php [NE,L]
+
+RewriteRule ^rubrics rubrics.php [NE,L]
+
+RewriteRule ^info info.php [NE,L]
+
+RewriteRule ^ordo-info ordo-info.php [NE,L]
+
+RewriteRule ^bef-adv bef-adv.php [NE,L]
+
+RewriteRule ^lection lection.php [NE,L]
+
+RewriteRule ^tables tables.php [NE,L]
+
+RewriteRule ^hourly\-office hourly-office.php [NE,L]
+
+RewriteRule ^hourly hourly.php [NE,L]
+
+RewriteRule ^office(.*) office.php [NE,L]
+
+RewriteRule ^occasional-office occasional-office.php [NE,L]
+
+RewriteRule ^litany litany.php [NE,L]
+
+RewriteRule ^penitential-office penitential-office.php [NE,L]
+
+RewriteRule ^psalter psalter.php [NE,L]
+
+RewriteRule ^psalm(.*) psalm.php [NE,L]
+
+RewriteRule ^dailym(.*) dailym.php [NE,L]
+
+RewriteRule ^dailye(.*) dailye.php [NE,L]
+
+RewriteRule ^family-prayer family-prayer.php [NE,L]
+
+RewriteRule ^prayers-and-thanksgivings prayers-and-thanksgivings.php [NE,L]
+
+RewriteRule ^visitation-of-the-sick visitation-of-the-sick.php [NE,L]
+
+RewriteRule ^collects collects.php [NE,L]
+
+RewriteRule ^church-year church-year.php [NE,L]
+
+RewriteRule ^sunday(.*) sunday.php [NE,L]
+
+RewriteRule ^kalendar(.*) kalendar.php [NE,L]
+
+RewriteRule ^catholic(.*) catholic.php [NE,L]
+
+RewriteRule ^bcpcal(.*) bcpcal.php [NE,L]
+
+RewriteRule ^abbreviations-used abbreviations-used.php [NE,L]
+
+RewriteRule ^bcp bcp.php [NE,L]
+
+RewriteRule ^anglo anglo.php [NE,L]
+
+RewriteRule ^holiday holiday.php [NE,L]
+
+RewriteRule ^lesmor lesmor.php [NE,L]
+
+RewriteRule ^leseve leseve.php [NE,L]
+
+RewriteRule ^morn-pray(.*) morn-pray.php [NE,L]
+
+RewriteRule ^even-pray(.*) even-pray.php [NE,L]
+
+RewriteRule ^event(.*) event.php [NE,L]
+
+RewriteRule ^event-calculation event-calculation.php [NE,L]
+
+RewriteRule ^show-event-list show-event-list.php [NE,L]
+
+RewriteRule ^coming-soon coming-soon.php [NE,L]
+
+RewriteRule ^update update.php [NE,L]
+
+RewriteRule ^php-info php-info.php [NC,L]
+
+RewriteRule ^404 404.php [NE,L]
+
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.commonprayeronline\.com$ [NC]
+RewriteRule ^(.*)$ http://commonprayeronline.com/$1 [L,R=301]
