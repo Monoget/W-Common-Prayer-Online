@@ -242,8 +242,21 @@ if((int)$id>0){
                 <?php
 
                 $description = '';
+                $dayOfYear = $dayOfYear-1;
 
-                $query = "SELECT * FROM evening_pray where id='$dayOfYear'";
+
+                $startDate = new DateTime(date('Y') . '-01-01');
+
+
+                $endDate = clone $startDate;
+                $endDate->modify('+' . $dayOfYear . ' days');
+
+                $formattedDate = $endDate->format('jS F');
+                $day= $endDate->format('Y-m-d');
+
+                $dayName=getDayCode($day);
+
+                $query = "SELECT * FROM new_even_pray where event='$dayName'";
 
                 $data = $db_handle->runQuery($query);
                 $row = $db_handle->numRows($query);
@@ -252,10 +265,10 @@ if((int)$id>0){
                 }
 
 
-                $psalm_pattern = '/<div class="text-center"><h2>The Psalter<\/h2><\/div>.*?<div class="text-center"><h2>The First Lesson<\/h2><\/div>/s';
-                $first_lesson_pattern = '/<a id="lesson1">(.*?)<a id="lesson2">/s';
-                $second_lesson_pattern = '/<a id="lesson2">(.*?)<a id="collect">/s';
-                $collect_pattern = '/<a id="collect">(.*?)<\/blockquote>/s';
+                $psalm_pattern = '/<div id="psalter">.*?<\/div>/s';
+                $first_lesson_pattern = '/<h2 class="text-center" id="lesson1">(.*?)<h2 class="text-center" id="lesson2">/s';
+                $second_lesson_pattern = '/<h2 class="text-center" id="lesson2">(.*?)<div id="collect">/s';
+                $collect_pattern = '/<div id="collect">(.*?)<\/div>/s'; // Assuming no content after </div> but before </blockquote>
 
                 $psalm = '';
                 $first_lesson = '';
@@ -265,12 +278,6 @@ if((int)$id>0){
                 // Use preg_match to find the matching content
                 if (preg_match($psalm_pattern, $description, $psalm_matches)) {
                     $psalm = $psalm_matches[0];
-
-                    // Remove the specified text from the end
-                    $psalm = preg_replace('/<a id="lesson1"> &nbsp; <\/a>/', '', $psalm);
-
-                    // Remove the additional text
-                    $psalm = preg_replace('/<div class="text-center"><h2>The First Lesson<\/h2><\/div>/', '', $psalm);
                 }
 
                 // Extract First Lesson

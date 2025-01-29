@@ -7,11 +7,11 @@ class DBController {
     private $conn;
 
     function __construct() {
-        if($_SERVER['SERVER_NAME']=="www.commonprayeronline.com"||$_SERVER['SERVER_NAME']=="commonprayeronline.com"){
+        if($_SERVER['SERVER_NAME']=="www.dev.commonprayeronline.com"||$_SERVER['SERVER_NAME']=="dev.commonprayeronline.com"){
             $this->host = "chi200";
-            $this->user = "commonp1_cpo_user";
-            $this->password = "Q6M#o+v1Tl{p";
-            $this->database = "commonp1_cpo";
+            $this->user = "commonp1_cpo_new";
+            $this->password = "H(6P%rH6.(@K";
+            $this->database = "commonp1_cpo_new";
         }
 
         $this->conn = $this->connectDB();

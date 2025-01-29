@@ -931,6 +931,108 @@ function getOccasionNamePray($today)
     }
 }
 
+function getDayNumber($dayName) {
+    return date('w', strtotime($dayName));
+}
+
+function getDayCode($today)
+{
+    $occasionForLastSunday = getPreviousLiturgicalOccasion($today);
+    $eventName = checkSeason($occasionForLastSunday);
+    $occasionForLastSunday = getPreviousLiturgicalOccasion($today);
+
+    if ($occasionForLastSunday) {
+        $dayOfWeek = getDayOfWeekName($today);
+
+        $christmas = date('m-d', strtotime($today));
+
+        $epiphany = date('m-d', strtotime($today));
+
+
+        if ($dayOfWeek != 'Sunday' && $christmas != '12-25' && $epiphany != '01-06') {
+
+            $found_number = '';
+
+            $text = $occasionForLastSunday;
+
+            $pattern = '/\b(\d+)(?:st|nd|rd|th)?\b/';
+
+            if (preg_match($pattern, $text, $matches)) {
+                $found_number = $matches[1];
+            }
+
+            $lastSpacePos = strrpos($occasionForLastSunday, ' ');
+
+
+            if ($lastSpacePos !== false && $found_number != '') {
+                $lastWord = substr($occasionForLastSunday, $lastSpacePos + 1);
+            } else {
+                $lastWord = $occasionForLastSunday;
+            }
+
+            if($found_number==''&&$eventName=='Lent'){
+                $found_number=5;
+            }else if($occasionForLastSunday=="Septuagesima Sunday"){
+                $eventName='septuagesima';
+                $found_number=1;
+            }else if($occasionForLastSunday=="Sexagesima Sunday"){
+                $eventName='sexagesima';
+                $found_number=1;
+            }else if($occasionForLastSunday=="Quinquagesima Sunday"){
+                $eventName='quinquagesima';
+                $found_number=1;
+            }else if($eventName=='Eastertide'){
+                $eventName='easter';
+                if($found_number==''){
+                    $found_number=1;
+                }else{
+                    $found_number+=1;
+                }
+            }else if($eventName=='Trinity'){
+                $eventName='trinity';
+                if($found_number==''){
+                    $found_number=1;
+                }else{
+                    $found_number+=1;
+                }
+            }
+
+            return strtolower($eventName)."-".$found_number."-".getDayNumber($dayOfWeek);
+
+        } else {
+
+            // Given string
+            $text = $occasionForLastSunday;
+
+            preg_match('/\d+/', $text, $first_number);
+
+            $found_number=$first_number[0];
+
+            if($found_number==''&&$eventName=='lent'){
+                $found_number=5;
+            }else if($occasionForLastSunday=="Septuagesima Sunday"){
+                $eventName='septuagesima';
+                $found_number=1;
+            }else if($occasionForLastSunday=="Sexagesima Sunday"){
+                $eventName='sexagesima';
+                $found_number=1;
+            }else if($occasionForLastSunday=="Quinquagesima Sunday"){
+                $eventName='quinquagesima';
+                $found_number=1;
+            }else if($eventName=='Trinity'){
+                $eventName='trinity';
+                if($found_number==''){
+                    $found_number=1;
+                }else{
+                    $found_number+=1;
+                }
+            }
+
+            return strtolower($eventName)."-".$found_number."-0";
+        }
+    }
+}
+
 
 function getOccasionNameSunday($today)
 {

@@ -14,7 +14,21 @@ $id = substr($url, strrpos($url, '/') + 1);
 $extension = '../';
 $description = '';
 
-$query = "SELECT * FROM evening_pray where id='$id'";
+$dayOfYear = $id-1;
+
+
+$startDate = new DateTime(date('Y') . '-01-01');
+
+
+$endDate = clone $startDate;
+$endDate->modify('+' . $dayOfYear . ' days');
+
+$formattedDate = $endDate->format('jS F');
+$day= $endDate->format('Y-m-d');
+
+$dayName=getDayCode($day);
+
+$query = "SELECT * FROM new_even_pray where event='$dayName'";
 
 $data = $db_handle->runQuery($query);
 $row = $db_handle->numRows($query);
@@ -323,5 +337,23 @@ function numberToWords($number) {
 <script src="<?php echo $extension; ?>assets/vendor/OwlCarousel/js/owl.carousel.min.js"></script>
 <script src="<?php echo $extension; ?>assets/vendor/Wow/wow.js"></script>
 <script src="<?php echo $extension; ?>assets/js/main.js"></script>
+
+<script>
+    let psalter=document.getElementById("psalter");
+    let lesson1=document.getElementById("lesson1");
+    let lesson2=document.getElementById("lesson2");
+    let collect=document.getElementById("collect");
+
+    psalter.style.marginTop = '5rem';
+    lesson1.style.borderTop = '2px solid #000';
+    lesson1.style.paddingTop = '2rem';
+    lesson1.style.marginTop = '2rem';
+    lesson2.style.borderTop = '2px solid #000';
+    lesson2.style.paddingTop = '2rem';
+    lesson2.style.marginTop = '2rem';
+    collect.style.borderTop = '2px solid #000';
+    collect.style.paddingTop = '2rem';
+    collect.style.marginTop = '2rem';
+</script>
 </body>
 </html>
