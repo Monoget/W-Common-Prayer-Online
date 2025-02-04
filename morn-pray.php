@@ -15,22 +15,15 @@ $extension = '../';
 $description = '';
 
 
-$dayOfYear = $id-1;
+$dayOfYear = $id;
 
 
-$startDate = new DateTime(date('Y') . '-01-01');
-
-
-$endDate = clone $startDate;
-$endDate->modify('+' . $dayOfYear . ' days');
-
-$formattedDate = $endDate->format('jS F');
-$day= $endDate->format('Y-m-d');
+$day= date('Y-m-d', strtotime($dayOfYear));
 
 $dayName=getDayCode($day);
 
 $query = "SELECT * FROM new_morn_pray where event='$dayName'";
-
+echo $query;
 $data = $db_handle->runQuery($query);
 $row = $db_handle->numRows($query);
 for ($j = 0; $j < $row; $j++) {
@@ -38,45 +31,11 @@ for ($j = 0; $j < $row; $j++) {
 }
 
 if ($row == 0) {
-   echo "<script>
+/*   echo "<script>
                 window.location.href='../home';
-                </script>";
+                </script>";*/
 }
 
-function numberToWords($number) {
-    $units = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
-    $teens = ['', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
-    $tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
-
-    if ($number == 0) {
-        return 'zero';
-    }
-
-    $words = [];
-
-    // Convert the number to an array of digits
-    $digits = str_split(strrev($number));
-
-    for ($i = 0; $i < count($digits); $i++) {
-        $digit = (int) $digits[$i];
-
-        if ($i % 3 === 0) {
-            $words[] = $units[$digit];
-        } elseif ($i % 3 === 1) {
-            if ($digit == 1) {
-                $words[] = $teens[$digits[$i - 1]];
-            } else {
-                $words[] = $tens[$digit];
-            }
-        } elseif ($i % 3 === 2) {
-            if ($digit > 0) {
-                $words[] = $units[$digit] . ' hundred';
-            }
-        }
-    }
-
-    return implode(' ', array_reverse($words));
-}
 ?>
 <!doctype html>
 <html lang="en">
@@ -88,7 +47,7 @@ function numberToWords($number) {
     <!-- Company: FrogBid (www.frogbid.com) -->
 
     <link href="<?php echo $extension; ?>assets/images/favicon.ico" rel="icon" type="image/x-icon">
-    <title>Day <?php echo ucwords(numberToWords($id)); ?> Morning prayer - Common Prayer Online</title>
+    <title><?php echo date('jS F Y',strtotime($dayOfYear)); ?> Morning prayer - Common Prayer Online</title>
     <link href="<?php echo $extension; ?>assets/vendor/Bootstrap/css/bootstrap.min.css" rel="stylesheet"/>
     <link href="<?php echo $extension; ?>assets/vendor/FontAwesome/css/all.min.css" rel="stylesheet"/>
     <link href='<?php echo $extension; ?>assets/vendor/Animate/animate.min.css' rel='stylesheet'/>
@@ -213,23 +172,20 @@ function numberToWords($number) {
             <h1 class="cpo-content-page-title">
                 <?php
 
-                $dayOfYear = $id-1;
+                $dayOfYear = $id;
 
 
-                $startDate = new DateTime(date('Y') . '-01-01');
+
+                $formattedDate = date('jS F Y',strtotime($dayOfYear));
 
 
-                $endDate = clone $startDate;
-                $endDate->modify('+' . $dayOfYear . ' days');
-
-                $formattedDate = $endDate->format('jS F');
 
                 echo $formattedDate." Morning Prayer";
                 ?>
             </h1>
             <h3>
                 <?php
-                $day= $endDate->format('Y-m-d');
+                $day= date('Y-m-d', strtotime($dayOfYear));
                 getOccasionNamePray($day);
                 ?>
             </h3>

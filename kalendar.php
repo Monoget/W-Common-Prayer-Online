@@ -762,7 +762,7 @@ addDateRange($dateRanges, $currentYear . '-12-25', $currentYear . '-12-31');
                 }
 
 
-                $dayOfYear = (int)date('z', strtotime($currentDate)) + 1;
+                $dayOfYear = date('Y-m-d', strtotime($currentDate));
 
                 /*if (isLeapYear($currentYear) && $dayOfYear > 60) {
                     $dayOfYear -= 1;
