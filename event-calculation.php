@@ -428,6 +428,195 @@ function getThirdSundayDateInSeptembers($year)
     return false;
 }
 
+
+function getFixedDateOcasion($today){
+
+    $currentYear = date('Y', strtotime($today));
+    $currentMonth = date('m', strtotime($today));
+
+    $thirdSunday = getThirdSundayDateInSeptembers($currentYear);
+
+    $septuagesimaSunday = '';
+    $easterSunday = '';
+    $trinity = '';
+    $sundayAdvent = '';
+
+    $eventList = array();
+
+    $pentecostWeek = array();
+    $emberDays = array();
+
+    $epiphany = "06-01-" . $currentYear;
+
+    $eventList[date('Y-m-d', strtotime("01-01-" . $currentYear))] = array('event' => 'circumcision-christ');
+    $eventList[date('Y-m-d', strtotime("$epiphany"))] = array('event' => 'epiphany');
+    $eventList[date('Y-m-d', strtotime("$epiphany +1 day"))] = array('event' => 'epiphany');
+    $eventList[date('Y-m-d', strtotime("$epiphany +2 days"))] = array('event' => 'epiphany');
+    $eventList[date('Y-m-d', strtotime("$epiphany +3 days"))] = array('event' => 'epiphany');
+    $eventList[date('Y-m-d', strtotime("$epiphany +4 days"))] = array('event' => 'epiphany');
+    $eventList[date('Y-m-d', strtotime("$epiphany +5 days"))] = array('event' => 'epiphany');
+    $eventList[date('Y-m-d', strtotime("$epiphany +6 days"))] = array('event' => 'epiphany');
+    $eventList[date('Y-m-d', strtotime("$epiphany +7 days"))] = array('event' => 'epiphany');
+    $eventList[date('Y-m-d', strtotime("25-01-" . $currentYear))] = array('event' => 'fixed-1-25');
+    $eventList[date('Y-m-d', strtotime("02-02-" . $currentYear))] = array('event' => 'fixed-2-2');
+    $eventList[date('Y-m-d', strtotime("24-02-" . $currentYear))] = array('event' => 'fixed-2-24');
+    $eventList[date('Y-m-d', strtotime("25-03-" . $currentYear))] = array('event' => 'fixed-3-25');
+    $eventList[date('Y-m-d', strtotime("25-04-" . $currentYear))] = array('event' => 'fixed-4-25');
+    $eventList[date('Y-m-d', strtotime("01-05-" . $currentYear))] = array('event' => 'fixed-5-1');
+    $eventList[date('Y-m-d', strtotime("11-06-" . $currentYear))] = array('event' => 'fixed-6-11');
+    $eventList[date('Y-m-d', strtotime("24-06-" . $currentYear))] = array('event' => 'fixed-6-24');
+    $eventList[date('Y-m-d', strtotime("29-06-" . $currentYear))] = array('event' => 'fixed-6-29');
+    $eventList[date('Y-m-d', strtotime("04-07-" . $currentYear))] = array('event' => 'fixed-7-4');
+    $eventList[date('Y-m-d', strtotime("25-07-" . $currentYear))] = array('event' => 'fixed-7-25');
+    $eventList[date('Y-m-d', strtotime("06-08-" . $currentYear))] = array('event' => 'fixed-8-6');
+    $eventList[date('Y-m-d', strtotime("24-08-" . $currentYear))] = array('event' => 'fixed-8-24');
+    $eventList[date('Y-m-d', strtotime("29-08-" . $currentYear))] = array('event' => 'fixed-8-29');
+    $eventList[date('Y-m-d', strtotime("17-09-" . $currentYear))] = array('event' => 'fixed-9-17');
+    $eventList[date('Y-m-d', strtotime("21-09-" . $currentYear))] = array('event' => 'fixed-9-21');
+    $eventList[date('Y-m-d', strtotime("29-09-" . $currentYear))] = array('event' => 'fixed-9-29');
+    $eventList[date('Y-m-d', strtotime("04-10-" . $currentYear))] = array('event' => 'fixed-10-4');
+    $eventList[date('Y-m-d', strtotime("18-10-" . $currentYear))] = array('event' => 'fixed-10-18');
+    $eventList[date('Y-m-d', strtotime("24-10-" . $currentYear))] = array('event' => 'fixed-10-24');
+    $eventList[date('Y-m-d', strtotime("28-10-" . $currentYear))] = array('event' => 'fixed-10-28');
+    $eventList[date('Y-m-d', strtotime("01-11-" . $currentYear))] = array('event' => 'fixed-11-1');
+    $eventList[date('Y-m-d', strtotime("02-11-" . $currentYear))] = array('event' => 'fixed-11-2');
+    $eventList[date('Y-m-d', strtotime("03-11-" . $currentYear))] = array('event' => 'fixed-11-3');
+    $eventList[date('Y-m-d', strtotime("04-11-" . $currentYear))] = array('event' => 'fixed-11-4');
+    $eventList[date('Y-m-d', strtotime("05-11-" . $currentYear))] = array('event' => 'fixed-11-5');
+    $eventList[date('Y-m-d', strtotime("06-11-" . $currentYear))] = array('event' => 'fixed-11-6');
+    $eventList[date('Y-m-d', strtotime("07-11-" . $currentYear))] = array('event' => 'fixed-11-7');
+    $eventList[date('Y-m-d', strtotime("08-11-" . $currentYear))] = array('event' => 'fixed-11-8');
+    $eventList[date('Y-m-d', strtotime("10-11-" . $currentYear))] = array('event' => 'fixed-11-10');
+    $eventList[date('Y-m-d', strtotime("22-11-" . $currentYear))] = array('event' => 'fixed-11-22');
+    $eventList[date('Y-m-d', strtotime("30-11-" . $currentYear))] = array('event' => 'fixed-11-30');
+    $eventList[date('Y-m-d', strtotime("04-12-" . $currentYear))] = array('event' => 'fixed-12-4');
+    $eventList[date('Y-m-d', strtotime("21-12-" . $currentYear))] = array('event' => 'fixed-12-21');
+    $eventList[date('Y-m-d', strtotime("24-12-" . $currentYear))] = array('event' => 'fixed-12-24');
+    $eventList[date('Y-m-d', strtotime("26-12-" . $currentYear))] = array('event' => 'fixed-12-26');
+    $eventList[date('Y-m-d', strtotime("27-12-" . $currentYear))] = array('event' => 'fixed-12-27');
+    $eventList[date('Y-m-d', strtotime("28-12-" . $currentYear))] = array('event' => 'fixed-12-28');
+    $eventList[date('Y-m-d', strtotime("29-12-" . $currentYear))] = array('event' => 'fixed-12-29');
+    $eventList[date('Y-m-d', strtotime("30-12-" . $currentYear))] = array('event' => 'fixed-12-30');
+    $eventList[date('Y-m-d', strtotime("31-12-" . $currentYear))] = array('event' => 'fixed-12-31');
+
+
+    foreach (calculateLiturgicalDatess((int)$currentYear) as $eventName => $date) {
+        $dateTime = DateTime::createFromFormat('m/d/Y', $date);
+
+        if ($dateTime->format('Y') == $currentYear) {
+
+            if ($eventName == 'Septuagesima Sunday') {
+                $septuagesimaSunday = $date;
+            } else if ($eventName == 'Eastertide') {
+                $easterSunday = $date;
+
+                $eventList[date('Y-m-d', strtotime("$date +1 day"))] = array('event' => 'easter-monday');
+                $eventList[date('Y-m-d', strtotime("$date +2 days"))] = array('event' => 'easter-tuesday');
+                $eventList[date('Y-m-d', strtotime("$date +3 days"))] = array('event' => 'of the Octave<br/>of Easter', 'color' => 'cpo-event-color-white');
+                $eventList[date('Y-m-d', strtotime("$date +4 days"))] = array('event' => 'of the Octave<br/>of Easter', 'color' => 'cpo-event-color-white');
+                $eventList[date('Y-m-d', strtotime("$date +5 days"))] = array('event' => 'of the Octave<br/>of Easter', 'color' => 'cpo-event-color-white');
+                $eventList[date('Y-m-d', strtotime("$date +6 days"))] = array('event' => 'of the Octave<br/>of Easter', 'color' => 'cpo-event-color-white');
+                $eventList[date('Y-m-d', strtotime("$date +7 days"))] = array('event' => 'of the Octave<br/>of Easter', 'color' => 'cpo-event-color-white');
+            } else if ($eventName == '1st Sunday after Trinity') {
+                $trinity = $date;
+            } else if ($eventName == '1st Sunday of Advent') {
+                $sundayAdvent = $date;
+            } else if ($eventName == 'Pentecost (Whitsunday)') {
+                array_push($emberDays, date('Y-m-d', strtotime("$date +3 days")));
+                array_push($emberDays, date('Y-m-d', strtotime("$date +5 days")));
+                array_push($emberDays, date('Y-m-d', strtotime("$date +6 days")));
+
+                array_push($pentecostWeek, date('Y-m-d', strtotime("$date")));
+                array_push($pentecostWeek, date('Y-m-d', strtotime("$date +1 days")));
+                array_push($pentecostWeek, date('Y-m-d', strtotime("$date +2 days")));
+                array_push($pentecostWeek, date('Y-m-d', strtotime("$date +3 days")));
+                array_push($pentecostWeek, date('Y-m-d', strtotime("$date +4 days")));
+                array_push($pentecostWeek, date('Y-m-d', strtotime("$date +5 days")));
+                array_push($pentecostWeek, date('Y-m-d', strtotime("$date +6 days")));
+
+
+                $eventList[date('Y-m-d', strtotime("$date +1 day"))] = array('event' => 'whitsun-monday');
+                $eventList[date('Y-m-d', strtotime("$date +2 days"))] = array('event' => 'whitsun-tuesday');
+
+            } else if ($eventName == '1st Sunday in Lent') {
+                array_push($emberDays, date('Y-m-d', strtotime("$date +3 days")));
+                array_push($emberDays, date('Y-m-d', strtotime("$date +5 days")));
+                array_push($emberDays, date('Y-m-d', strtotime("$date +6 days")));
+            } else if ($eventName == '3rd Sunday of Advent') {
+                array_push($emberDays, date('Y-m-d', strtotime("$date +3 days")));
+                array_push($emberDays, date('Y-m-d', strtotime("$date +5 days")));
+                array_push($emberDays, date('Y-m-d', strtotime("$date +6 days")));
+            } else if ($eventName == 'Quinquagesima Sunday') {
+                $eventList[date('Y-m-d', strtotime("$date +3 days"))] = array('event' => 'ash-wednesday');
+                $eventList[date('Y-m-d', strtotime("$date +4 days"))] = array('event' => 'ash-wednesday');
+                $eventList[date('Y-m-d', strtotime("$date +5 days"))] = array('event' => 'ash-wednesday');
+                $eventList[date('Y-m-d', strtotime("$date +6 days"))] = array('event' => 'ash-wednesday');
+            } else if ($eventName == 'Palm Sunday') {
+                $eventList[date('Y-m-d', strtotime("$date +1 day"))] = array('event' => 'monday-before-easter');
+                $eventList[date('Y-m-d', strtotime("$date +2 days"))] = array('event' => 'tuesday-before-easter');
+                $eventList[date('Y-m-d', strtotime("$date +3 days"))] = array('event' => 'wednesday-before-easter');
+                $eventList[date('Y-m-d', strtotime("$date +4 days"))] = array('event' => 'maundy-thursday');
+                $eventList[date('Y-m-d', strtotime("$date +5 days"))] = array('event' => 'good-friday');
+                $eventList[date('Y-m-d', strtotime("$date +6 days"))] = array('event' => 'easter-even');
+            } else if ($eventName == '5th Sunday after Easter (Rogation Sunday)') {
+                $eventList[date('Y-m-d', strtotime("$date +1 day"))] = array('event' => 'rogation');
+                $eventList[date('Y-m-d', strtotime("$date +2 days"))] = array('event' => 'rogation');
+                $eventList[date('Y-m-d', strtotime("$date +3 days"))] = array('event' => 'rogation');
+                $eventList[date('Y-m-d', strtotime("$date +4 days"))] = array('event' => 'ascension-day');
+                $eventList[date('Y-m-d', strtotime("$date +5 days"))] = array('event' => 'of the Octave<br/>of Ascension', 'color' => 'cpo-event-color-white');
+                $eventList[date('Y-m-d', strtotime("$date +6 days"))] = array('event' => 'of the Octave<br/>of Ascension', 'color' => 'cpo-event-color-white');
+                $eventList[date('Y-m-d', strtotime("$date +7 days"))] = array('event' => 'of the Octave<br/>of Ascension', 'color' => 'cpo-event-color-white');
+                $eventList[date('Y-m-d', strtotime("$date +8 days"))] = array('event' => 'of the Octave<br/>of Ascension', 'color' => 'cpo-event-color-white');
+                $eventList[date('Y-m-d', strtotime("$date +9 days"))] = array('event' => 'of the Octave<br/>of Ascension', 'color' => 'cpo-event-color-white');
+                $eventList[date('Y-m-d', strtotime("$date +10 days"))] = array('event' => 'of the Octave<br/>of Ascension', 'color' => 'cpo-event-color-white');
+                $eventList[date('Y-m-d', strtotime("$date +11 days"))] = array('event' => 'of the Octave<br/>of Ascension', 'color' => 'cpo-event-color-white');
+            } else if ($eventName == 'Sunday next before Advent') {
+                $eventList[date('Y-m-d', strtotime("$date -3 days"))] = array('event' => 'thanksgiving');
+            }
+
+            $val[$eventName] = $date;
+        }
+    }
+
+
+    array_push($emberDays, date('Y-m-d', strtotime("$thirdSunday +3 days")));
+    array_push($emberDays, date('Y-m-d', strtotime("$thirdSunday +5 days")));
+    array_push($emberDays, date('Y-m-d', strtotime("$thirdSunday +6 days")));
+
+
+    addsDateRanges($dateRanges, $currentYear . '-01-01', $currentYear . '-01-13');
+    addsDateRanges($dateRanges, $currentYear . '-01-14', date('Y-m-d', strtotime("$septuagesimaSunday -1 day")));
+    addsDateRanges($dateRanges, date('Y-m-d', strtotime($septuagesimaSunday)), date('Y-m-d', strtotime("$easterSunday -1 day")));
+    addsDateRanges($dateRanges, date('Y-m-d', strtotime($easterSunday)), date('Y-m-d', strtotime("$trinity -1 day")));
+    addsDateRanges($dateRanges, date('Y-m-d', strtotime($trinity)), date('Y-m-d', strtotime("$sundayAdvent -1 day")));
+    addsDateRanges($dateRanges, $currentYear . '-11-01', $currentYear . '-11-08');
+    addsDateRanges($dateRanges, date('Y-m-d', strtotime($sundayAdvent)), $currentYear . '-12-24');
+    addsDateRanges($dateRanges, $currentYear . '-12-25', $currentYear . '-12-31');
+
+
+    $event='';
+
+    if (isset($val_1['1st Sunday after Christmas']) && $val_1['1st Sunday after Christmas'] == date('m/d/Y', strtotime($today))) {
+        $event = "sunday-after-christmas";
+    }
+    elseif (isset($val_1['2nd Sunday after Christmas']) && $val_1['2nd Sunday after Christmas'] == date('m/d/Y', strtotime($today))) {
+        $event = "sunday-after-christmas";
+    }
+    else {
+        if (in_array(date('Y-m-d', strtotime($today)), $emberDays)) {
+            $event = 'ember';
+        }
+    }
+
+    if (isset($eventList[date('Y-m-d', strtotime($today))])) {
+        if ($event == '') {
+            $event = $eventList[date('Y-m-d', strtotime($today))]['event'];
+        }
+    }
+
+    return $event;
+}
+
 function getTodayOcasion($today)
 {
 

@@ -13,6 +13,7 @@ $id = substr($url, strrpos($url, '/') + 1);
 
 $extension = '../';
 $description = '';
+$fixedDescription='';
 
 $dayOfYear = $id;
 
@@ -29,6 +30,15 @@ $data = $db_handle->runQuery($query);
 $row = $db_handle->numRows($query);
 for ($j = 0; $j < $row; $j++) {
     $description = utf8_encode($data[$j]["description"]);
+}
+
+$fixedEvent= getFixedDateOcasion($dayOfYear);
+$query = "SELECT * FROM new_fixed_collect where event='$fixedEvent'";
+echo $query;
+$data = $db_handle->runQuery($query);
+$row = $db_handle->numRows($query);
+for ($j = 0; $j < $row; $j++) {
+    $fixedDescription = utf8_encode($data[$j]["description"]);
 }
 
 if ($row == 0) {
@@ -54,6 +64,14 @@ if ($row == 0) {
     <link href="<?php echo $extension; ?>assets/vendor/FontAwesome/css/all.min.css" rel="stylesheet"/>
     <link href='<?php echo $extension; ?>assets/vendor/Animate/animate.min.css' rel='stylesheet'/>
     <link href="<?php echo $extension; ?>assets/css/style.css" rel="stylesheet"/>
+
+    <style>
+        .fixed-collect, #fixed-collect{
+            border-top: 2px solid #000;
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+    </style>
 </head>
 <body>
 <section class="fixed-top cpo-bg">
@@ -173,13 +191,8 @@ if ($row == 0) {
         <div class="col-12 pt-5 text-center">
             <h1 class="cpo-content-page-title">
                 <?php
-
                 $dayOfYear = $id;
-
-
-
                 $formattedDate = date('jS F Y',strtotime($dayOfYear));
-
 
                 echo $formattedDate." Evening Prayer";
                 ?>
@@ -229,6 +242,7 @@ if ($row == 0) {
         <div class="col-lg-12 mt-3">
             <blockquote id="text-container">
                 <?php echo $description; ?>
+                <?php echo $fixedDescription; ?>
             </blockquote>
         </div>
     </div>
