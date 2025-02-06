@@ -21,19 +21,35 @@ $dayOfYear = $id;
 
 $day= date('Y-m-d', strtotime($dayOfYear));
 
-$dayName=getDayCode($day);
+$check_fixed="fixed-".date('n-j', strtotime($dayOfYear));
+$fixed=0;
 
-$query = "SELECT * FROM new_morn_pray where event='$dayName'";
-echo $query;
-$data = $db_handle->runQuery($query);
-$row = $db_handle->numRows($query);
-for ($j = 0; $j < $row; $j++) {
-    $description = utf8_encode($data[$j]["description"]);
+$sunday_check=date('w', strtotime($dayOfYear));
+
+if($sunday_check!=0){
+    $query = "SELECT * FROM new_morn_pray where event='$check_fixed'";
+    $data = $db_handle->runQuery($query);
+    $row = $db_handle->numRows($query);
+    for ($j = 0; $j < $row; $j++) {
+        $description = utf8_encode($data[$j]["description"]);
+        $fixed=1;
+    }
 }
+
+if($fixed==0){
+    $dayName=getDayCode($day);
+
+    $query = "SELECT * FROM new_morn_pray where event='$dayName'";
+    $data = $db_handle->runQuery($query);
+    $row = $db_handle->numRows($query);
+    for ($j = 0; $j < $row; $j++) {
+        $description = utf8_encode($data[$j]["description"]);
+    }
+}
+
 
 $fixedEvent= getFixedDateOcasion($dayOfYear);
 $query = "SELECT * FROM new_fixed_collect where event='$fixedEvent'";
-echo $query;
 $data = $db_handle->runQuery($query);
 $row = $db_handle->numRows($query);
 for ($j = 0; $j < $row; $j++) {

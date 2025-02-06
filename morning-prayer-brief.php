@@ -242,30 +242,45 @@ if((int)$id>0){
             <blockquote id="text-container">
 
                 <?php
-
-
                 $description = '';
-
-                $dayOfYear = $dayOfYear-1;
-
-
-                $startDate = new DateTime(date('Y') . '-01-01');
+                $fixedDescription='';
 
 
-                $endDate = clone $startDate;
-                $endDate->modify('+' . $dayOfYear . ' days');
+                $day= date('Y-m-d');
 
-                $formattedDate = $endDate->format('jS F');
-                $day= $endDate->format('Y-m-d');
+                $check_fixed="fixed-".date('n-j', strtotime($day));
+                $fixed=0;
 
-                $dayName=getDayCode($day);
+                $sunday_check=date('w', strtotime($day));
 
-                $query = "SELECT * FROM new_morn_pray where event='$dayName'";
+                if($sunday_check!=0){
+                    $query = "SELECT * FROM new_morn_pray where event='$check_fixed'";
+                    $data = $db_handle->runQuery($query);
+                    $row = $db_handle->numRows($query);
+                    for ($j = 0; $j < $row; $j++) {
+                        $description = utf8_encode($data[$j]["description"]);
+                        $fixed=1;
+                    }
+                }
 
+                if($fixed==0){
+                    $dayName=getDayCode($day);
+
+                    $query = "SELECT * FROM new_morn_pray where event='$dayName'";
+                    $data = $db_handle->runQuery($query);
+                    $row = $db_handle->numRows($query);
+                    for ($j = 0; $j < $row; $j++) {
+                        $description = utf8_encode($data[$j]["description"]);
+                    }
+                }
+
+
+                $fixedEvent= getFixedDateOcasion($dayOfYear);
+                $query = "SELECT * FROM new_fixed_collect where event='$fixedEvent'";
                 $data = $db_handle->runQuery($query);
                 $row = $db_handle->numRows($query);
                 for ($j = 0; $j < $row; $j++) {
-                    $description = $data[$j]["description"];
+                    $fixedDescription = utf8_encode($data[$j]["description"]);
                 }
 
 
@@ -296,7 +311,7 @@ if((int)$id>0){
 
                 // Extract Collect
                 if (preg_match($collect_pattern, $description, $collect_matches)) {
-                    $collect = $collect_matches[1];
+                    $collect = $collect_matches[1].$fixedDescription;
                 }
                 ?>
 

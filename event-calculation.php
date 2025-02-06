@@ -1159,15 +1159,19 @@ function getDayCode($today)
                 $lastWord = $occasionForLastSunday;
             }
 
-            if($found_number==''&&$eventName=='Lent'){
-                $found_number=5;
-            }else if($occasionForLastSunday=="Septuagesima Sunday"){
+            if($occasionForLastSunday=="Septuagesima Sunday"){
                 $eventName='septuagesima';
                 $found_number=1;
             }else if($occasionForLastSunday=="Sexagesima Sunday"){
                 $eventName='sexagesima';
                 $found_number=1;
             }else if($occasionForLastSunday=="Quinquagesima Sunday"){
+                $eventName='quinquagesima';
+                $found_number=1;
+            }else if($occasionForLastSunday=="Palm Sunday"){
+                $eventName='lent';
+                $found_number=6;
+            }else if($occasionForLastSunday=="Ash Wednesday"){
                 $eventName='quinquagesima';
                 $found_number=1;
             }else if($eventName=='Eastertide'){
@@ -1184,6 +1188,8 @@ function getDayCode($today)
                 }else{
                     $found_number+=1;
                 }
+            }else if($found_number==''&&$eventName=='Lent'){
+                $found_number=5;
             }
 
             return strtolower($eventName)."-".$found_number."-".getDayNumber($dayOfWeek);
@@ -1197,11 +1203,12 @@ function getDayCode($today)
 
             $found_number=$first_number[0];
 
-            if($found_number==''&&$eventName=='lent'){
-                $found_number=5;
-            }else if($occasionForLastSunday=="Septuagesima Sunday"){
+            if($occasionForLastSunday=="Septuagesima Sunday"){
                 $eventName='septuagesima';
                 $found_number=1;
+            }else if($occasionForLastSunday=="Palm Sunday"){
+                $eventName='lent';
+                $found_number=6;
             }else if($occasionForLastSunday=="Sexagesima Sunday"){
                 $eventName='sexagesima';
                 $found_number=1;
@@ -1215,6 +1222,8 @@ function getDayCode($today)
                 }else{
                     $found_number+=1;
                 }
+            }else if($found_number==''&&$eventName=='lent'){
+                $found_number=5;
             }
 
             return strtolower($eventName)."-".$found_number."-0";
