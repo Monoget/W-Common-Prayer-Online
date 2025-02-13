@@ -1232,5 +1232,25 @@ if((int)$id>0){
 <script src="<?php echo $extension; ?>assets/vendor/OwlCarousel/js/owl.carousel.min.js"></script>
 <script src="<?php echo $extension; ?>assets/vendor/Wow/wow.js"></script>
 <script src="<?php echo $extension; ?>assets/js/main.js"></script>
+
+<script>
+    document.querySelectorAll("h3.text-center").forEach(h3 => {
+        let text = h3.innerText.trim();
+
+        // Case 1: Number first (e.g., "1Sam1:21-28")
+        let match1 = text.match(/^(\d)([A-Za-z]+)(.*)$/);
+
+        // Case 2: Letters first (e.g., "Baruch4:36-")
+        let match2 = text.match(/^([A-Za-z]+)(\d+)(.*)$/);
+
+        if (match1) {
+            // Format: "1 Sam 1:21-28"
+            h3.innerText = `${match1[1]} ${match1[2]} ${match1[3]}`;
+        } else if (match2) {
+            // Format: "Baruch 4:36-"
+            h3.innerText = `${match2[1]} ${match2[2]}${match2[3]}`;
+        }
+    });
+</script>
 </body>
 </html>

@@ -492,6 +492,7 @@ function getFixedDateOcasion($today){
     $eventList[date('Y-m-d', strtotime("04-12-" . $currentYear))] = array('event' => 'fixed-12-4');
     $eventList[date('Y-m-d', strtotime("21-12-" . $currentYear))] = array('event' => 'fixed-12-21');
     $eventList[date('Y-m-d', strtotime("24-12-" . $currentYear))] = array('event' => 'fixed-12-24');
+    $eventList[date('Y-m-d', strtotime("25-12-" . $currentYear))] = array('event' => 'fixed-12-25');
     $eventList[date('Y-m-d', strtotime("26-12-" . $currentYear))] = array('event' => 'fixed-12-26');
     $eventList[date('Y-m-d', strtotime("27-12-" . $currentYear))] = array('event' => 'fixed-12-27');
     $eventList[date('Y-m-d', strtotime("28-12-" . $currentYear))] = array('event' => 'fixed-12-28');
