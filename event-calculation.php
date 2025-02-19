@@ -1216,6 +1216,13 @@ function getDayCode($today)
             }else if($occasionForLastSunday=="Quinquagesima Sunday"){
                 $eventName='quinquagesima';
                 $found_number=1;
+            }else if($eventName=='Eastertide'){
+                $eventName='easter';
+                if($found_number==''){
+                    $found_number=1;
+                }else{
+                    $found_number+=1;
+                }
             }else if($eventName=='Trinity'){
                 $eventName='trinity';
                 if($found_number==''){

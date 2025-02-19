@@ -285,12 +285,24 @@ if ((int)$id > 0) {
                 }
 
 
-                $fixedEvent= getFixedDateOcasion($dayOfYear);
-                $query = "SELECT * FROM new_fixed_collect where event='$fixedEvent'";
+                $fixedDescription='';
+                
+                $query = "SELECT * FROM new_fixed_collect where event='$check_fixed'";
                 $data = $db_handle->runQuery($query);
                 $row = $db_handle->numRows($query);
                 for ($j = 0; $j < $row; $j++) {
                     $fixedDescription = utf8_encode($data[$j]["description"]);
+                }
+
+                $occasionForLastSunday = getPreviousLiturgicalOccasion($day);
+                $season= checkSeason($occasionForLastSunday);
+                if($season=='Lent'){
+                    $query = "SELECT * FROM new_fixed_collect where event='ash-wednesday'";
+                    $data = $db_handle->runQuery($query);
+                    $row = $db_handle->numRows($query);
+                    for ($j = 0; $j < $row; $j++) {
+                        $fixedDescription .= utf8_encode($data[$j]["description"]);
+                    }
                 }
 
 

@@ -96,7 +96,6 @@ $eventList[date('Y-m-d', strtotime("25-01-" . $currentYear))] = array('event' =>
 $eventList[date('Y-m-d', strtotime("02-02-" . $currentYear))] = array('event' => 'The Presentation of Christ', 'color' => 'cpo-white');
 $eventList[date('Y-m-d', strtotime("24-02-" . $currentYear))] = array('event' => 'St. Matthias the Apostle', 'color' => 'cpo-red');
 $eventList[date('Y-m-d', strtotime("25-03-" . $currentYear))] = array('event' => 'Annunciation of the BVM', 'color' => 'cpo-white');
-$eventList[date('Y-m-d', strtotime("25-04-" . $currentYear))] = array('event' => 'St. Mark the Evangelist', 'color' => 'cpo-red');
 $eventList[date('Y-m-d', strtotime("01-05-" . $currentYear))] = array('event' => 'St. Philip & St. James, Apostles', 'color' => 'cpo-red');
 $eventList[date('Y-m-d', strtotime("11-06-" . $currentYear))] = array('event' => 'St. Barnabas the Apostle', 'color' => 'cpo-red');
 $eventList[date('Y-m-d', strtotime("24-06-" . $currentYear))] = array('event' => 'St. John the Baptist', 'color' => 'cpo-red');
@@ -209,6 +208,8 @@ addDateRange($dateRanges, date('Y-m-d', strtotime($trinity)), date('Y-m-d', strt
 addDateRange($dateRanges, $currentYear . '-11-01', $currentYear . '-11-08');
 addDateRange($dateRanges, date('Y-m-d', strtotime($sundayAdvent)), $currentYear . '-12-24');
 addDateRange($dateRanges, $currentYear . '-12-25', $currentYear . '-12-31');
+
+$eventList[date('Y-m-d', strtotime("25-04-" . $currentYear))] = array('event' => 'St. Mark the Evangelist', 'color' => 'cpo-red');
 
 ?>
 <!doctype html>
